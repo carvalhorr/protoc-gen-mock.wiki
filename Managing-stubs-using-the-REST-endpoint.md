@@ -79,11 +79,32 @@ A stub has this basic structure:
 }
 ```
 ## stub.fullMethod
+
+The fun gRPC method name. The method names supported by the server are logged when the server starts up.
+
 ## stub.request
-### stub.request.atch
+
+The request definition to be matched against incoming gRPC requests.
+
+### stub.request.match
+
+Determine how the stub will be matched against an incoming gRPC request. If it matches then the response is returned for the incoming request.
+
+Possible values: `exact` or `partial`
+
+If the stub defines the `exact` match mode then all the fields in an incoming request must match all the fields defined in the stub`s [stub.request.content](#stub.request.content).
+
+If the stub defines the `partial`match mode then only the fields defined in [stub.request.content](#stub.request.content) must match to the fields in an incoming request.
+
 ### stub.request.content
+
+The JSON definition of the request to be matched against incoming requests.
+
 ### stub.request.metadata
 ## stub.response
+
+The definition of the response to return in case an incoming request matches the stub.
+
 ### stub.response.type
 ### stub.response.content
 ## stub.response.error
