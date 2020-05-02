@@ -18,7 +18,7 @@ Then install `protoc-gen-mock` by running:
 go install github.com/carvalhorr/protoc-gen-mock
 ```
 
-## Creating mocks
+## Creating mock services
 
 Suppose you have a proto definition called `greeter.proto` with the content:
  
