@@ -100,15 +100,19 @@ The mock service is listening in two different ports:
 
 ## Starting the mock server with support for advanced error mocking
 
-You may need to include the `-trimpath` param if you are using advanced error mocking. In that case, build the program using:
+You may need to include the `-trimpath` parameter to the build command if you are using advanced error mocking. In that case, build the program using:
 
 ```
 go build -trimpath
+./greeter
 ```
 
 ## Stubs 
 
-Use Postman or curl to create stubs. Example:
+Now you are ready to create the stubs you want the mock service to be able to respond. You can do it using Postman, curl or any other REST client.
+
+Example:
+
 ```
 POST 127.0.0.1:1068/stubs
 
@@ -118,15 +122,13 @@ POST 127.0.0.1:1068/stubs
         "match": "exact",
         "content": {
             "name": "John"
-        },
-        "metadata": {}
+        }
     },
     "response": {
         "type": "success",
         "content": {
             "greeting": "Hello, John"
-        },
-        "error": null
+        }
     }
 }
 ```
@@ -136,8 +138,6 @@ You can verify the stubs that were created with:
 ```
 GET 127.0.0.1:1068/stubs
 ```
-
-
 
 ## Using the mock server
 Use your gRPC client to connect to the mock server. By default, it runs on port `10010` and will respond as if it was the real service using the stubs you previously created.
