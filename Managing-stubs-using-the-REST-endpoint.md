@@ -5,6 +5,8 @@ The API consists of two endpoints:
 * [Stubs endpoint](#Stubs-endpoint)
 * [Examples endoint](#Examples-endpoint)
 
+The stubs stored in the server only live while the server is running. There is no provision to add support for persistent stubs storage. However, there is an open issue to add support to load stubs from the filesystem at start [Issue #1](https://github.com/carvalhorr/protoc-gen-mock/issues/1).
+
 # Stubs endpoint
 Endpoint: `/stubs`
 
@@ -16,6 +18,10 @@ Body: [Stub](#stub)
 ## Get Stubs
 
 Method: `GET`
+
+### Query Params
+`method` OPTIONAL
+If provided returns the only the stubs added for the gRPC method. Otherwise returns all stubs.
 
 ## Update Stub
 Method: `PUT`
