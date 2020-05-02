@@ -111,10 +111,16 @@ Each metadata field is of type string. To provide multiple values, separate them
 The definition of the response to return in case an incoming request matches the stub.
 
 ### stub.response.type
+
+Defines the type of response to return: `success` or `error`.
+
 ### stub.response.content
+
+The response content to return in case the field `stub.response.type` is `success`. This is the JSON that will be unmarshaled to the response type defined in the API.
+
 ## stub.response.error
 
-The error to be returned in case the request matches the stub. Errors are described by [status.Status](https://pkg.go.dev/google.golang.org/grpc/status?tab=doc).
+The error to be returned in case the request matches the stub and the field `stub.response.type` is `error`. Errors are described by [status.Status](https://pkg.go.dev/google.golang.org/grpc/status?tab=doc).
 
 ### stub.response.error.code
 
