@@ -2,10 +2,10 @@ The gRPC mock server is capable of returning any success or error response. Ir o
 
 The API consists of two endpoints:
 
-* [Stubs endpoint](#stubs)
-* [Examples endoint](#examples)
+* [Stubs endpoint](#Stubs endpoint)
+* [Examples endoint](#Examples endpoint)
 
-# Stubs endpoint(#stubs)
+#Stubs endpoint
 
-# Examples endpoint(#examples)
+#Examples endpoint
 
