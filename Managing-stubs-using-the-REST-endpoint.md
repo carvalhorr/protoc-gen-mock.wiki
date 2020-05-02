@@ -8,7 +8,10 @@ The API consists of two endpoints:
 The stubs stored in the server only live while the server is running. There is no provision to add support for persistent stubs storage. However, there is an open issue to add support to load stubs from the filesystem at start [Issue #1](https://github.com/carvalhorr/protoc-gen-mock/issues/1).
 
 # Stubs endpoint
+
 Endpoint: `/stubs`
+
+Exposes a CRUD interface for stub management.
 
 ## Add Stub
 Method: `POST`
@@ -20,7 +23,8 @@ Body: [Stub](#stub)
 Method: `GET`
 
 ### Query Params
-`method` OPTIONAL
+method `OPTIONAL`
+
 If provided returns the only the stubs added for the gRPC method. Otherwise returns all stubs.
 
 ## Update Stub
@@ -31,7 +35,25 @@ Body: [Stub](#stub)
 ## Delete Stub
 Method: `DELETE`
 
-Body: [Stub](#stub)
+Deletes all stubs. 
+
+Optionally a method name can be provided as a query parameter, in that case all stubs stored for the provided method will be deleted.
+
+Optionally a stub can be provided in the body, in that case only that stub will be deleted.
+
+Body: [Stub](#stub) `OPTIONAL`
+
+### Query params
+method `OPTIONAL'
+
+If provided all the existing stubs for the provided method will be deleted.
 
 # Examples endpoint
+
+Endpoint: `examples`
+
+Returns auto-generated stub examples for all supported methods in the server.
+
+## Get examples
+Method: `GET`
 
