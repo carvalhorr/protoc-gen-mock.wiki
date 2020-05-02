@@ -10,17 +10,21 @@ Endpoint: `/stubs`
 
 ## Add Stub
 Method: `POST`
+
 Body: [Stub](#stub)
 
 ## Get Stubs
+
 Method: `GET`
 
 ## Update Stub
 Method: `PUT`
+
 Body: [Stub](#stub)
 
 ## Delete Stub
 Method: `DELETE`
+
 Body: [Stub](#stub)
 
 # Examples endpoint
