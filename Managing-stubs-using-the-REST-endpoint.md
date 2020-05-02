@@ -101,6 +101,11 @@ If the stub defines the `partial`match mode then only the fields defined in [stu
 The JSON definition of the request to be matched against incoming requests.
 
 ### stub.request.metadata
+
+Optionally, metadata can be used to determine if an incoming request matches a stub. If provided, the fields added to the metadata must match to the metadata in an incoming request. 
+
+Each metadata field is of type string. To provide multiple values, separate them by a comma.
+
 ## stub.response
 
 The definition of the response to return in case an incoming request matches the stub.
