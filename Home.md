@@ -1,4 +1,4 @@
-#protoc-gen-mock is a plugin to generate gRPC mock services based on protobuf specifications. The generated mocks can be used for:
+`protoc-gen-mock` is a plugin to generate gRPC mock services based on protobuf specifications. The generated mocks can be used for:
 
 * Mocking a dependent service for testing purposes
 * Stub a dependent service during development (while the real service is not implemented yet)
