@@ -82,7 +82,8 @@ var MockServicesRegistersCallback = func(stubsMatcher stub.StubsMatcher) []grpch
 Run the mock service:
 
 ```
-go run example.go
+go build
+./greeter
 ```
 
 You will see the message in the console:
@@ -97,6 +98,14 @@ The mock service is listening in two different ports:
 
 * 1068 - A rest service to add/delete/update/get stubs
 * 10010 - The gRPC mocked service
+
+## Starting the mock server with support for advanced error mocking
+
+You may need to include the `-trimpath` param if you are using advanced error mocking. In that case, build the program using:
+
+```
+go build -trimpath
+```
 
 ## Stubs 
 
