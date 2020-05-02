@@ -139,6 +139,8 @@ You can verify the stubs that were created with:
 GET 127.0.0.1:1068/stubs
 ```
 
+Please refer to the [stubs management API for more details](https://github.com/carvalhorr/protoc-gen-mock/wiki/Managing-stubs-using-the-REST-endpoint).
+
 ## Using the mock server
 Use your gRPC client to connect to the mock server. By default, it runs on port `10010` and will respond as if it was the real service using the stubs you previously created.
 
