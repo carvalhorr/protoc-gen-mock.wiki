@@ -5,7 +5,7 @@ The API consists of two endpoints:
 * [Stubs endpoint](#Stubs endpoint)
 * [Examples endoint](#Examples endpoint)
 
-#Stubs endpoint
+# Stubs endpoint
 
-#Examples endpoint
+# Examples endpoint
 
