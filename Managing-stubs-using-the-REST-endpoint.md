@@ -44,7 +44,7 @@ Optionally a stub can be provided in the body, in that case only that stub will 
 Body: [Stub](#stub) `OPTIONAL`
 
 ### Query params
-method `OPTIONAL'
+method `OPTIONAL`
 
 If provided all the existing stubs for the provided method will be deleted.
 
@@ -57,3 +57,24 @@ Returns auto-generated stub examples for all supported methods in the server.
 ## Get examples
 Method: `GET`
 
+# Stub
+A stub has this basic structure:
+```
+{
+    "fullMethod": "/carvalhorr.greeter.Greeter/Hello",
+    "request": {
+        "match": "exact | partial",
+        "content": {},
+        "metadata": {}
+    },
+    "response": {
+        "type": "success | error",
+        "content": {},
+        "error": {
+            "code": 0,
+            "message": "",
+            "details": {}
+        }
+    }
+}
+```
