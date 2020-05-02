@@ -78,3 +78,26 @@ A stub has this basic structure:
     }
 }
 ```
+## stub.fullMethod
+## stub.request
+### stub.request.atch
+### stub.request.content
+### stub.request.metadata
+## stub.response
+### stub.response.type
+### stub.response.content
+## stub.response.error
+
+The error to be returned in case the request matches the stub. Errors are described by [status.Status](https://pkg.go.dev/google.golang.org/grpc/status?tab=doc).
+
+### stub.response.error.code
+
+The error code. See [Code](https://pkg.go.dev/google.golang.org/grpc/codes?tab=doc#Code). In addition to the defined error codes, any unsigned int 32 can be used.
+
+### stub.response.error.message
+
+The error message.
+
+### stub.response.error.details
+
+See [Advanced error mocking](https://github.com/carvalhorr/protoc-gen-mock/wiki/Advanced-error-mocking) to learn how to add details to the error response.
