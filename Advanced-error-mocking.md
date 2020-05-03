@@ -49,3 +49,54 @@ Now let's go back to the [stub definition](https://github.com/carvalhorr/protoc-
     }
 }
 ```
+The `response.error.details.spec` field is how we set the stub with any custom `proto.Message`. This type contains two fields: `import` and `type`. They correspond to the go import path and the type within that import respectively. Note that this is not the proto definition, but the generated go type instead. 
+
+Let`s illustrate how it should be used by giving an example with the [BadRequest](https://godoc.org/google.golang.org/genproto/googleapis/rpc/errdetails#BadRequest) error details. The stub for this would look like:
+
+```
+{
+    "fullMethod": "/carvalhorr.greeter.Greeter/Hello",
+    "request": {
+        "match": "exact",
+        "content": {
+            "name": "John"
+        },
+        "metadata": {}
+    },
+    "response": {
+        "type": "success | error",
+        "content": {},
+        "error": {
+            "code": 0,
+            "message": "",
+            "details": {
+                "spec": {
+                    "import": "https://godoc.org/google.golang.org/genproto/googleapis/rpc/errdetails",
+                    "type": "BadRequest"
+                },
+                "values": [
+                    {
+                        "value": {
+                            "field_violations": [
+                                {
+                                    "field": "Name",
+                                    "description": "Name is mandatory"
+                                },
+                                {
+                                    "field": "Age",
+                                    "description": "Age must be a positive number"
+                                }
+                            ]
+                        }
+                    }
+                ]
+            }
+        }
+    }
+}
+
+```
+
+The stub above will make the gRPC mock server to return a BadRequest error details with the two field violations. In this example, the error response has only one instance of `BadRequest` in the `response.error.details`. The content of this instance is defined in it's `value' field. Note that the `value` field must adhere to the 'response.error.details.spec`. 
+
+It is possible to have different values in each entry of `response.error.details` using the `specOverride`. But I will leave this topic for another [post](https://github.com/carvalhorr/protoc-gen-mock/wiki/Advanced-error-mocking---Returning-details-of-different-types).
