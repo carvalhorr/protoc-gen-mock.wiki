@@ -74,7 +74,7 @@ Let`s illustrate how it should be used by giving an example with the [BadRequest
             "message": "",
             "details": {
                 "spec": {
-                    "import": "https://godoc.org/google.golang.org/genproto/googleapis/rpc/errdetails",
+                    "import": "google.golang.org/genproto/googleapis/rpc/errdetails",
                     "type": "BadRequest"
                 },
                 "values": [
