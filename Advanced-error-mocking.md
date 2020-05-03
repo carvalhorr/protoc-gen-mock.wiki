@@ -67,7 +67,7 @@ Let`s illustrate how it should be used by giving an example with the [BadRequest
         "metadata": {}
     },
     "response": {
-        "type": "success | error",
+        "type": "error",
         "content": {},
         "error": {
             "code": 0,
