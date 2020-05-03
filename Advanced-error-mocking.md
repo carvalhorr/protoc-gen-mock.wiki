@@ -28,18 +28,21 @@ Now let's go back to the [stub definition](https://github.com/carvalhorr/protoc-
             "message": "",
             "details": {
                 "spec": {
-                    "import": "github.com/carvalhorr/protoc-gen-mock/test-service",
-                    "type": "Request"
+                    "import": "",
+                    "type": ""
                 },
                 "values": [
                     {
-                       "specOverride": {},
+                       "specOverride": {
+                            "import": "",
+                            "type": ""
+                       },
                        "value": {}
                     },
                     {
                         "specOverride": {
-                            "import": "github.com/carvalhorr/protoc-gen-mock/test-service",
-                            "type": "Response"
+                            "import": "",
+                            "type": ""
                         },
                         "value": {}
                     }
@@ -99,4 +102,4 @@ Let`s illustrate how it should be used by giving an example with the [BadRequest
 
 The stub above will make the gRPC mock server to return a BadRequest error details with the two field violations. In this example, the error response has only one instance of `BadRequest` in the `response.error.details`. The content of this instance is defined in it's `value' field. Note that the `value` field must adhere to the 'response.error.details.spec`. 
 
-It is possible to have different values in each entry of `response.error.details` using the `specOverride`. But I will leave this topic for another [post](https://github.com/carvalhorr/protoc-gen-mock/wiki/Advanced-error-mocking---Returning-details-of-different-types).
+It is possible to have different values in each entry of `response.error.details` using each value's `specOverride` field. But I will leave this topic for another [post](https://github.com/carvalhorr/protoc-gen-mock/wiki/Advanced-error-mocking---Returning-details-of-different-types).
