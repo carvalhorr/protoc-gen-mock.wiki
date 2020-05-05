@@ -1,4 +1,4 @@
-gRPC supports returning rich errors through the [status package](https://godoc.org/google.golang.org/grpc/internal/status). Letś start by examining the type `status.Status` starting with it's [proto definition](https://github.com/googleapis/googleapis/blob/master/google/rpc/status.proto):
+gRPC supports returning rich errors through the [status package](https://godoc.org/google.golang.org/grpc/internal/status). Let's start by examining the type `status.Status` starting with it's [proto definition](https://github.com/googleapis/googleapis/blob/master/google/rpc/status.proto):
 
 ```
 message Status {
@@ -8,7 +8,7 @@ message Status {
 }
 ```
 
-The`code` and `message` fields are straightforward, however the `details` field adds a bit of complexity. The `repeated google.protobuf.Any details` translates into `func (s *Status) Details() []interface{}` in Go. It means that it can contain any `proto.Message`.
+The `code` and `message` fields are straightforward, however, the `details` field adds a bit of complexity. The `repeated google.protobuf.Any details` translates into `func (s *Status) Details() []interface{}` in Go. It means that it can contain any `proto.Message`.
 
 Now let's go back to the [stub definition](https://github.com/carvalhorr/protoc-gen-mock/wiki/Managing-stubs-using-the-REST-endpoint#stub) and examine the error details more carefully:
 
@@ -54,7 +54,7 @@ Now let's go back to the [stub definition](https://github.com/carvalhorr/protoc-
 ```
 The `response.error.details.spec` field is how we set the stub with any custom `proto.Message`. This type contains two fields: `import` and `type`. They correspond to the go import path and the type within that import respectively. Note that this is not the proto definition, but the generated go type instead. 
 
-Let`s illustrate how it should be used by giving an example with the [BadRequest](https://godoc.org/google.golang.org/genproto/googleapis/rpc/errdetails#BadRequest) error details. The stub for this would look like:
+Let's illustrate how it should be used by giving an example with the [BadRequest](https://godoc.org/google.golang.org/genproto/googleapis/rpc/errdetails#BadRequest) error details. The stub for this would look like:
 
 ```
 {
@@ -100,6 +100,6 @@ Let`s illustrate how it should be used by giving an example with the [BadRequest
 
 ```
 
-The stub above will make the gRPC mock server to return a BadRequest error details with the two field violations. In this example, the error response has only one instance of `BadRequest` in the `response.error.details`. The content of this instance is defined in it's `value' field. Note that the `value` field must adhere to the 'response.error.details.spec`. 
+The stub above will make the gRPC mock server to return a BadRequest error details with the two field violations. In this example, the error response has only one instance of `BadRequest` in the `response.error.details`. The content of this instance is defined in it's `value` field. Note that the `value` field must adhere to the `response.error.details.spec`. 
 
-It is possible to have different values in each entry of `response.error.details` using each value's `specOverride` field. But I will leave this topic for another [post](https://github.com/carvalhorr/protoc-gen-mock/wiki/Advanced-error-mocking---Returning-details-of-different-types).
+It is possible to have different values in each entry of `response.error.details`. To do so it is necessary to use the value's `specOverride` field. But I will leave this topic for another [post](https://github.com/carvalhorr/protoc-gen-mock/wiki/Advanced-error-mocking---Returning-details-of-different-types).
