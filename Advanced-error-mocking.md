@@ -70,7 +70,7 @@ Let's illustrate how it should be used by giving an example with the [BadRequest
         "type": "error",
         "content": {},
         "error": {
-            "code": 0,
+            "code": 1,
             "message": "",
             "details": {
                 "spec": {
@@ -101,5 +101,7 @@ Let's illustrate how it should be used by giving an example with the [BadRequest
 ```
 
 The stub above will make the gRPC mock server to return a BadRequest error details with the two field violations. In this example, the error response has only one instance of `BadRequest` in the `response.error.details`. The content of this instance is defined in it's `value` field. Note that the `value` field must adhere to the `response.error.details.spec`. 
+
+Note that `response.error.code` must be greater than 0 (0 is response OK = Success). Click here to see full [list of error codes](https://github.com/grpc/grpc-go/blob/master/codes/codes.go).
 
 It is possible to have different values in each entry of `response.error.details`. To do so it is necessary to use the value's `specOverride` field. But I will leave this topic for another [post](https://github.com/carvalhorr/protoc-gen-mock/wiki/Advanced-error-mocking---Returning-details-of-different-types).
