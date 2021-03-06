@@ -63,13 +63,11 @@ Build the docker image by issuing the command below from the `greeter-service` d
 
 ```
 docker build -t greeter:1.0 .
-
 ```
 
 Now you can start the mock service in the default port using:
 ```
 docker run -p 10010:10010 -p 1068:1068 greeter:1.0
-
 ```
 By default, the mock service is started on the port `10010`, and the management API is listening on the port `1068`.
 
@@ -173,6 +171,8 @@ func TestSomething {
 		Error(codes.NotFound, "Not found")
 
 	...
+
+	m.Clear()
 }
 
 ```
