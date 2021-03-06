@@ -1,6 +1,6 @@
 gRPC supports returning rich errors through the [status package](https://godoc.org/google.golang.org/grpc/internal/status). Let's start by examining the type `status.Status` [proto definition](https://github.com/googleapis/googleapis/blob/master/google/rpc/status.proto):
 
-```
+```protobuf
 message Status {
   int32 code = 1;
   string message = 2;
