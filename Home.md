@@ -4,10 +4,10 @@ Table of contents:
 
 * [Getting started](https://github.com/carvalhorr/protoc-gen-mock/wiki/Getting-started)
 
-* [Managing stubs through the REST API](https://github.com/carvalhorr/protoc-gen-mock/wiki/Managing-stubs-using-the-REST-endpoint)
+* [Managing Stubs Through the REST API](https://github.com/carvalhorr/protoc-gen-mock/wiki/Managing-stubs-using-the-REST-endpoint)
 
-* [Managing Stubs through the Generated Client](https://github.com/carvalhorr/protoc-gen-mock/wiki/Managing-Stubs-Through-the-Generated-Client)
-
-* [Advanced error mocking](https://github.com/carvalhorr/protoc-gen-mock/wiki/Advanced-error-mocking)
+* [Managing Stubs Through the Generated Client](https://github.com/carvalhorr/protoc-gen-mock/wiki/Managing-Stubs-Through-the-Generated-Client)
 
 * [Forwarding and Recording gRPC Traffic](https://github.com/carvalhorr/protoc-gen-mock/wiki/Forwarding-and-recording-gRPC-traffic)
+
+* [Advanced Error Mocking](https://github.com/carvalhorr/protoc-gen-mock/wiki/Advanced-error-mocking)
