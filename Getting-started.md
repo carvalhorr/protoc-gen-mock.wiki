@@ -59,7 +59,8 @@ greeter-service
 
 ### Docker
 
-Build the docker image by issuing the command below from the `greeter-service`:
+Build the docker image by issuing the command below from the `greeter-service` directory:
+
 ```
 docker build -t greeter:1.0 .
 
