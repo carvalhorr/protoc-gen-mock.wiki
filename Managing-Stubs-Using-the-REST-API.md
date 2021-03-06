@@ -1,13 +1,13 @@
-The gRPC mock server is capable of returning any success or error response. Ir order for it to know what response to send for a specific request it is necessary to create stubs and it is done through its REST API. When the gRPC server starts, by default it is listening on two different ports: 1068 and 10010. Port 1068 is the REST API endpoint that we will use to manage the stubs.
+The gRPC mock server is capable of returning any success or error response. Ir order for it to know what response to send for a specific request it is necessary to create stubs and it is done through its REST API. When the gRPC server starts, by default it is listening on two different ports: 1068 and 10010. Port 1068 is the REST API endpoint that we will use to manage the stubs. See [Starting the Mock Server](https://github.com/carvalhorr/protoc-gen-mock/wiki/Getting-Started#starting-the-mock-server) for information on how to change the default ports.
 
 The API consists of two endpoints:
 
 * [Stubs endpoint](#Stubs-endpoint)
 * [Examples endoint](#Examples-endpoint)
 
-The stubs stored in the server only live while the server is running. There is no provision to add support for persistent stubs storage. However, there is an open issue to add support to load stubs from the filesystem at start [Issue #1](https://github.com/carvalhorr/protoc-gen-mock/issues/1).
+The stubs stored in the server only live while the server is running.
 
-# Stubs endpoint
+# Stubs Endpoint
 
 Endpoint: `/stubs`
 
@@ -25,7 +25,7 @@ Method: `GET`
 ### Query Params
 method `OPTIONAL`
 
-If provided returns the only the stubs added for the gRPC method. Otherwise returns all stubs.
+If provided returns only the stubs added for the gRPC method. Otherwise returns all stubs.
 
 ## Update Stub
 Method: `PUT`
@@ -46,7 +46,7 @@ Body: [Stub](#stub) `OPTIONAL`
 ### Query params
 method `OPTIONAL`
 
-If provided all the existing stubs for the provided method will be deleted.
+If provided only the stubs added for the provided method will be deleted.
 
 # Examples endpoint
 
@@ -61,7 +61,7 @@ Method: `GET`
 A stub has this basic structure:
 ```
 {
-    "fullMethod": "/carvalhorr.greeter.Greeter/Hello",
+    "fullMethod": "/carvalhorr.greeter.Greeter/SayHello",
     "request": {
         "match": "exact | partial",
         "content": {},
@@ -80,7 +80,9 @@ A stub has this basic structure:
 ```
 ## stub.fullMethod
 
-The fun gRPC method name. The method names supported by the server are logged when the server starts up.
+The fun gRPC method name. 
+
+Tip: The method names supported by the server are logged when the server starts up.
 
 ## stub.request
 
@@ -94,15 +96,15 @@ Possible values: `exact` or `partial`
 
 If the stub defines the `exact` match mode then all the fields in an incoming request must match all the fields defined in the stub`s [stub.request.content](#stub.request.content).
 
-If the stub defines the `partial`match mode then only the fields defined in [stub.request.content](#stub.request.content) must match to the fields in an incoming request.
+If the stub defines the `partial` match mode then only the fields defined in [stub.request.content](#stub.request.content) must match the fields in an incoming request in order for the response to be returned.
 
 ### stub.request.content
 
-The JSON definition of the request to be matched against incoming requests.
+The JSON definition of the request to be matched against incoming requests. Note that it is the proto JSON representation of the message instead of the regular JSON representation.
 
 ### stub.request.metadata
 
-Optionally, metadata can be used to determine if an incoming request matches a stub. If provided, the fields added to the metadata must match to the metadata in an incoming request. 
+Optionally, metadata can be used to determine if an incoming request matches a stub. If provided, the fields added to the metadata must match the metadata in an incoming request for a response to be returned.
 
 Each metadata field is of type string. To provide multiple values, separate them by a comma.
 
@@ -116,7 +118,7 @@ Defines the type of response to return: `success` or `error`.
 
 ### stub.response.content
 
-The response content to return in case the field `stub.response.type` is `success`. This is the JSON that will be unmarshaled to the response type defined in the API.
+The response content to return in case the field `stub.response.type` is `success`. This is the JSON that will be unmarshaled to the response type defined in the API. Like `stub.request.content`, this is the proto JSON instead of the regular JSON.
 
 ## stub.response.error
 
