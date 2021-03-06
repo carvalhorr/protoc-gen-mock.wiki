@@ -55,7 +55,7 @@ greeter-service
    greeter.pb.go
    main.go
 ```
-## Starting the mock server
+## Starting the Mock Server
 
 ### Docker
 
@@ -76,7 +76,7 @@ You can override the default ports by using:
 docker run -e REST_PORT=1069 -e GRPC_PORT=50051 -p 10010:50051 -p 1010:1069 tag-version
 ```
 
-### Customized startup
+### Customized Startup
 If you wish you can customize the start of the mock service. See example:
 
 Create a file called `greeter.go` with the content:
@@ -125,7 +125,7 @@ The mock service is listening in two different ports:
 * 1068 - A rest service to add/delete/update/get stubs
 * 10010 - The gRPC mocked service
 
-## Starting the mock server with support for advanced error mocking
+## Starting the Mock Server with Support for Advanced Error Mocking
 
 You may need to include the `-trimpath` parameter to the build command if you are using advanced error mocking. In that case, build the program using:
 
@@ -140,7 +140,7 @@ Please refer to [Advanced Error Mocking](https://github.com/carvalhorr/protoc-ge
 
 With the mock service running, you are ready to create the stubs you want the mock service to be able to respond. You can do it programmatically by using the generated client for managing stubs. Alternatively, you can do it using Postman, curl or any other REST client.
 
-### Example using the generated client
+### Mocking Using the Generated Client
 
 ```
 
@@ -177,7 +177,7 @@ func TestSomething {
 
 ```
 
-### Example using the REST API
+### Mocking Using the REST API
 
 Example:
 
@@ -209,7 +209,7 @@ GET 127.0.0.1:1068/stubs
 
 Please refer to the [Managing Stubs Using the REST API](https://github.com/carvalhorr/protoc-gen-mock/wiki/Managing-stubs-using-the-REST-API) for more details about the REST API.
 
-## Using the mock server
+## Using the Mock Server
 Use your gRPC client to connect to the mock server. By default, it runs on port `10010` and will respond as if it was the real service using the stubs you previously created.
 
 If you created the stub above, now you can make a request to the gRPC method `/carvalhorr.greeter.Greeter/SayHello` with the payload `{"name": "John"}` and get the response `{"message": "Hello, John"}`.
