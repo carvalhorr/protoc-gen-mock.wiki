@@ -59,7 +59,8 @@ Method: `GET`
 
 # Stub
 A stub has this basic structure:
-```
+
+```json
 {
     "fullMethod": "/carvalhorr.greeter.Greeter/SayHello",
     "request": {
