@@ -1,6 +1,5 @@
 A plugin for generating mock gRPC services in Golang from proto definitions.
 
-Table of contents:
 
 * [Getting started](https://github.com/carvalhorr/protoc-gen-mock/wiki/Getting-started)
 
