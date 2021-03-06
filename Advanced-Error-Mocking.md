@@ -57,7 +57,7 @@ Ex.:
 }
 ```
 
-The `response.error.details.spec` field is how we set the stub with any custom `proto.Message`. This type contains two fields: `import` and `type`. They correspond to the go import path and the type within that import respectively. Note that this is not the proto definition, but the generated go type instead.
+The `response.error.details.spec` field is how we set the stub with any custom `proto.Message`. This field contains two fields: `import` and `type`. They correspond to the go import path and the type within that import respectively to the `proto.Message`. Note that this is not the proto definition, but the generated go type instead.
 
 It is possible to have different values in each entry of `response.error.details`. To do so it is necessary to use the value's `specOverride` field, providing alternative `import` and `type`.
 
