@@ -21,7 +21,7 @@ go install github.com/carvalhorr/protoc-gen-mock
 
 Suppose you have a proto definition called `greeter.proto` with the content:
  
-```
+```protobuf
 syntax = "proto3";
 
 package carvalhorr.greeter;
