@@ -173,7 +173,6 @@ func TestSomething {
 
 	m.Clear()
 }
-
 ```
 
 ### Mocking Using the REST API
