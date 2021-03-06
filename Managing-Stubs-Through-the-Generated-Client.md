@@ -61,7 +61,7 @@ func TestSomething {
 
 The generated client now contains a constructor for the client `New...RemoteMockClient` that takes the IP and port to the mock server's REST API.
 
-The generated `...RemoteMockClient` exposes a method for each RPC defined in the corresponding Protobuf definition in the form `OnMethod1`,  `OnMethod2`, etc. Each of them takes a `context.Context` and an instance of the corresponding request type. You can then determine if the stub mathing the request and context will return an error or a successful response by calling `.Return(...)` or `.Error(...). `.Return(...)` takes the associated method's return type. `.Error(...)` takes an error code and message as defined in `status.Status` [proto definition](https://github.com/googleapis/googleapis/blob/master/google/rpc/status.proto).
+The generated `...RemoteMockClient` exposes a method for each RPC defined in the corresponding Protobuf definition in the form `OnMethod1`,  `OnMethod2`, etc. Each of them takes a `context.Context` and an instance of the corresponding request type. You can then determine if the stub mathing the request and context will return an error or a successful response by calling `.Return(...)` or `.Error(...)`. `.Return(...)` takes the associated method's return type. `.Error(...)` takes an error code and message as defined in `status.Status` [proto definition](https://github.com/googleapis/googleapis/blob/master/google/rpc/status.proto).
 
 ## Limitations
 
