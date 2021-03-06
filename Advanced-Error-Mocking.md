@@ -13,7 +13,7 @@ The `code` and `message` fields are straightforward. The code must be greater th
 The stubs management REST API allows the definition of rich error responses. All we need to do is provide the type the detail. 
 Ex.:
 
-```
+```json
 {
     "fullMethod": "/carvalhorr.greeter.UserService/AddUser",
     "request": {
