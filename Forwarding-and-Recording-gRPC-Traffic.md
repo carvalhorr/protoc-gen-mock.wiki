@@ -1,5 +1,3 @@
-# Forwarding and Recording gRPC Traffic
-
 The generated mock server is capable of forwarding an incoming request to another gRPC server and store the response before returning it to the caller. The recorded responses can be obtained by the `/recordings` endpoint in the REST server.
 
 ## Usage
