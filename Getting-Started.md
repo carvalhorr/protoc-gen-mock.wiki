@@ -61,18 +61,18 @@ greeter-service
 
 Build the docker image by issuing the command below from the `greeter-service` directory:
 
-```
+```bash
 docker build -t greeter:1.0 .
 ```
 
 Now you can start the mock service in the default port using:
-```
+```bash
 docker run -p 10010:10010 -p 1068:1068 greeter:1.0
 ```
 By default, the mock service is started on the port `10010`, and the management API is listening on the port `1068`.
 
 You can override the default ports by using:
-```
+```bash
 docker run -e REST_PORT=1069 -e GRPC_PORT=50051 -p 10010:50051 -p 1010:1069 tag-version
 ```
 
@@ -81,7 +81,7 @@ If you wish you can customize the start of the mock service. See example:
 
 Create a file called `greeter.go` with the content:
 
-```
+```go
 package main
 
 import (
@@ -107,7 +107,7 @@ var MockServicesRegistrationCallback = func(stubsMatcher stub.StubsMatcher) grpc
 ```
 Run the mock service:
 
-```
+```bash
 go build
 ./greeter
 ```
@@ -129,7 +129,7 @@ The mock service is listening in two different ports:
 
 You may need to include the `-trimpath` parameter to the build command if you are using advanced error mocking. In that case, build the program using:
 
-```
+```bash
 go build -trimpath
 ./greeter
 ```
@@ -142,8 +142,7 @@ With the mock service running, you are ready to create the stubs you want the mo
 
 ### Mocking Using the Generated Client
 
-```
-
+```go
 import greetservice ... // the generated mock service
 
 func TestSomething {
@@ -181,7 +180,7 @@ func TestSomething {
 
 Example:
 
-```
+```json
 POST 127.0.0.1:1068/stubs
 
 {
