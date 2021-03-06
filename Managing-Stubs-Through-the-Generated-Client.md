@@ -64,4 +64,5 @@ The generated client now contains a constructor for the client `New...RemoteMock
 The generated `...RemoteMockClient` exposes a method for each RPC defined in the corresponding Protobuf definition in the form `OnMethod1`,  `OnMethod2`, etc. Each of them takes a `context.Context` and an instance of the corresponding request type. You can then determine if the stub mathing the request and context will return an error or a successful response by calling `.Return(...)` or `.Error(...)`. `.Return(...)` takes the associated method's return type. `.Error(...)` takes an error code and message as defined in `status.Status` [proto definition](https://github.com/googleapis/googleapis/blob/master/google/rpc/status.proto).
 
 ## Limitations
-
+* At this moment it is possible to create stubs with exact matching through the generated client (See [stub.request.match](https://github.com/carvalhorr/protoc-gen-mock/wiki/Managing-Stubs-Using-the-REST-API#stubrequestmatch)
+* Error stubs are also limited to returning `code` and `message`. `details` is only supported through the use of the REST API ([Advanced Error Mocking](https://github.com/carvalhorr/protoc-gen-mock/wiki/Advanced-Error-Mocking))
