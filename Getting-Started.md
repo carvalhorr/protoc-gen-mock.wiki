@@ -50,10 +50,10 @@ protoc --plugin protoc-gen-mock --go_out=plugins=grpc:greeter-service --mock_out
 The command above will generate the files:
 ```
 greeter-service
-   Dockerfile
-   greeter.mock.pb.go
-   greeter.pb.go
-   main.go
+├── Dockerfile
+├── greeter.mock.pb.go
+├── greeter.pb.go
+└── main.go
 ```
 ## Starting the Mock Server
 
