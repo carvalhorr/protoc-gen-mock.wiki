@@ -13,7 +13,7 @@ go install github.com/golang/protobuf/protoc-gen-go
 
 Then install `protoc-gen-mock` by running:
 
-```
+```bash
 go install github.com/carvalhorr/protoc-gen-mock
 ```
 
@@ -28,33 +28,57 @@ package carvalhorr.greeter;
 
 option go_package = ".;greeter_service";
 
-
 service Greeter {
-	rpc Hello(Request) returns (Response) {}
+	rpc SayHello (HelloRequest) returns (HelloReply) {}
 }
 
-message Request {
+message HelloRequest {
 	string name = 1;
 }
 
-message Response {
-	string greeting = 1;
+message HelloReply {
+	string message = 1;
 }
 ```
  
 Run the command below to generate the mock.
 
 ```bash
-protoc --plugin ./protoc-gen-mock --go_out=plugins=grpc:greeter-service --mock_out=greeter-service greeter.proto
+protoc --plugin protoc-gen-mock --go_out=plugins=grpc:greeter-service --mock_out=greeter-service greeter.proto
 ```
 
 The command above will generate the files:
 ```
 greeter-service
+   Dockerfile
    greeter.mock.pb.go
    greeter.pb.go
+   main.go
 ```
 ## Starting the mock server
+
+### Docker
+
+Build the docker image by issuing the command below from the `greeter-service`:
+```
+docker build -t greeter:1.0 .
+
+```
+
+Now you can start the mock service in the default port using:
+```
+docker run -p 10010:10010 -p 1068:1068 greeter:1.0
+
+```
+By default, the mock service is started on the port `10010`, and the management API is listening on the port `1068`.
+
+You can override the default ports by using:
+```
+docker run -e REST_PORT=1069 -e GRPC_PORT=50051 -p 10010:50051 -p 1010:1069 tag-version
+```
+
+### Customized startup
+If you wish you can customize the start of the mock service. See example:
 
 Create a file called `greeter.go` with the content:
 
@@ -69,13 +93,17 @@ import (
 )
 
 func main() {
-	bootstrap.BootstrapServers("./tmp/", 1068, 10010, MockServicesRegistersCallback)
+	bootstrap.BootstrapServers("./tmp/", 1068, 10010, MockServicesRegistrationCallback)
 }
 
-var MockServicesRegistersCallback = func(stubsMatcher stub.StubsMatcher) []grpchandler.MockService {
-	return []grpchandler.MockService{
-		greetermock.NewGreeterService(stubsMatcher), // register the mock service
-	}
+var MockServicesRegistrationCallback = func(stubsMatcher stub.StubsMatcher) grpchandler.MockService {
+	return grpchandler.NewCompositeMockService([]grpchandler.MockService{
+		NewGreeterMockService(stubsMatcher),
+                // You can start multiple mock services at once.
+                // Just call the generated constructor to the other mock services here.
+	})
+        // Alternatively
+        // return NewGreeterMockService(stubsMatcher)
 }
 ```
 Run the mock service:
@@ -107,9 +135,48 @@ go build -trimpath
 ./greeter
 ```
 
+Please refer to [Advanced Error Mocking](https://github.com/carvalhorr/protoc-gen-mock/wiki/Advanced-error-mocking) for more details.
+
 ## Stubs 
 
-Now you are ready to create the stubs you want the mock service to be able to respond. You can do it using Postman, curl or any other REST client.
+With the mock service running, you are ready to create the stubs you want the mock service to be able to respond. You can do it programmatically by using the generated client for managing stubs. Alternatively, you can do it using Postman, curl or any other REST client.
+
+### Example using the generated client
+
+```
+
+import greetservice ... // the generated mock service
+
+func TestSomething {
+
+	...
+	
+	// Start the client pointing to the REST API
+	m := greetservice.NewGreeterRemoteMockClient("127.0.0.1", 1068)
+
+	// Metadata can be used for deciding which response to return
+	md := metadata.Pairs("key1", "value1", "key2", "value2")
+	ctx := metadata.NewOutgoingContext(context.Background(), md)
+
+	// Mock a successfull response
+	m.OnSayHello(ctx, &greetservice.HelloRequest{Name: "Rodrigo"}).
+		Return(&greetservice.HelloReply{Message: "Hello, Rodrigo."})
+
+	...
+
+	// Delete existing mocks
+	m.Clear()
+
+	// Mock an error response
+	m.OnSayHello(ctx, &greetservice.HelloRequest{Name: "Carvalho"}).
+		Error(codes.NotFound, "Not found")
+
+	...
+}
+
+```
+
+### Example using the REST API
 
 Example:
 
@@ -117,7 +184,7 @@ Example:
 POST 127.0.0.1:1068/stubs
 
 {
-    "fullMethod": "/carvalhorr.greeter.Greeter/Hello",
+    "fullMethod": "/carvalhorr.greeter.Greeter/SayHello",
     "request": {
         "match": "exact",
         "content": {
@@ -127,7 +194,7 @@ POST 127.0.0.1:1068/stubs
     "response": {
         "type": "success",
         "content": {
-            "greeting": "Hello, John"
+            "message": "Hello, John"
         }
     }
 }
@@ -139,10 +206,10 @@ You can verify the stubs that were created with:
 GET 127.0.0.1:1068/stubs
 ```
 
-Please refer to the [stubs management API for more details](https://github.com/carvalhorr/protoc-gen-mock/wiki/Managing-stubs-using-the-REST-endpoint).
+Please refer to the [Managing Stubs Using the REST API](https://github.com/carvalhorr/protoc-gen-mock/wiki/Managing-stubs-using-the-REST-API) for more details about the REST API.
 
 ## Using the mock server
 Use your gRPC client to connect to the mock server. By default, it runs on port `10010` and will respond as if it was the real service using the stubs you previously created.
 
-If you created the stub above, now you can make a request to the gRPC method `/carvalhorr.greeter.Greeter/Hello` with the payload `{"name": "John"}` and get the response `{"greeting": "Hello, John"}`.
+If you created the stub above, now you can make a request to the gRPC method `/carvalhorr.greeter.Greeter/SayHello` with the payload `{"name": "John"}` and get the response `{"message": "Hello, John"}`.
 
